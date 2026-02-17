@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container dashboard-container">
+        <h1>Welcome, <span id="username-display"></span>!</h1>
+        <p>You have successfully logged in to your dashboard.</p>
+        <button id="logout-button">Logout</button>
+    </div>
+
+    <script>
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (loggedInUser) {
+            document.getElementById('username-display').textContent = loggedInUser;
+        } else {
+            // Jika tidak ada user yang login, redirect ke halaman login
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('logout-button').addEventListener('click', function() {
+            localStorage.removeItem('loggedInUser');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
